@@ -1,8 +1,44 @@
-# RAID — panel Adaptec
+<div align="center">
 
-[Русский](README.md) · [English](README.en.md)
+<img src="assets/icon.svg" alt="RAID Panel icon" width="88" height="88">
 
-![RAID Panel](assets/cover.svg)
+# RAID Panel
+
+**Diagnóstico de solo lectura y simulador RAID independiente.**
+
+[English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
+
+![Desktop C# + WinForms](https://img.shields.io/badge/Desktop-C%23%20%2B%20WinForms-244e64)
+![Core Rust 2021](https://img.shields.io/badge/Core-Rust%202021-244e64)
+![Platform Windows](https://img.shields.io/badge/Platform-Windows-244e64)
+![License MIT](https://img.shields.io/badge/License-MIT-527d69)
+
+</div>
+
+<div align="center">
+
+[Vista previa](#readme-preview) · [Tecnologías](#readme-stack) · [Licencia](#readme-license)
+
+</div>
+
+<a id="readme-preview"></a>
+
+## Vista previa
+
+![RAID — Vista previa](docs/images/preview.png)
+
+Ventana real del simulador WinForms con datos de prueba. No utiliza discos físicos ni la controladora.
+
+<a id="readme-stack"></a>
+
+## Tecnologías
+
+| Componente | Implementación | Fuente |
+| --- | --- | --- |
+| Interfaz | C# / .NET Framework / WinForms | [RaidPanel.cs](src/RaidPanel.cs) |
+| Núcleo | Rust 2021; CLI raidctl sin conexión; sin crates externos | [Cargo.toml](Cargo.toml) |
+| Simulación | Discos virtuales en memoria; sin escritura física | [RaidPanel.cs](src/RaidPanel.cs) |
+| Herramientas | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
 
 Aplicación Windows en C#, .NET Framework y WinForms, con un núcleo inicial de informes en Rust. **Start.cmd** compila cuando hace falta y abre el panel mediante UAC. **Build.cmd** compila y verifica el análisis de una muestra guardada, el modelo de simulación y el renderizado de ambas ventanas sin consultar el controlador. El panel no necesita cuenta maxView, servidor ni puerto abierto. La interfaz actual está en ruso.
 
@@ -77,3 +113,11 @@ Es un panel inicial de monitorización y un simulador separado, no un sustituto 
 Código, ilustraciones y documentación originales: [MIT](LICENSE), Copyright (c) 2026 **[d9911](https://github.com/d9911)**. Conserve el aviso y licencia al distribuir copias sustanciales o binarios. Se permite uso comercial y derivados cerrados.
 
 **ARCCONF, DLL del fabricante, maxView, drivers y firmware no son MIT; esta licencia no autoriza incluirlos en una distribución.** Obténgalos por separado bajo sus condiciones; [avisos de terceros](THIRD-PARTY-NOTICES.md). La compilación Windows copia LICENSE y THIRD-PARTY-NOTICES.md junto al EXE. No se afirma publicación en GitHub.
+
+<a id="readme-license"></a>
+
+## Licencia
+
+Código original del proyecto: **[MIT](LICENSE)**. Consulta las condiciones completas en el archivo de licencia.
+
+Las herramientas, controladores e imágenes de sistemas de terceros mantienen sus propias licencias.

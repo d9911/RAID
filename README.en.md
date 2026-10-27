@@ -1,8 +1,44 @@
-# RAID — Adaptec panel
+<div align="center">
 
-[Русский](README.md) · [Español](README.es.md)
+<img src="assets/icon.svg" alt="RAID Panel icon" width="88" height="88">
 
-![RAID Panel](assets/cover.svg)
+# RAID Panel
+
+**Read-only diagnostics and a separate RAID simulator.**
+
+[English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
+
+![Desktop C# + WinForms](https://img.shields.io/badge/Desktop-C%23%20%2B%20WinForms-244e64)
+![Core Rust 2021](https://img.shields.io/badge/Core-Rust%202021-244e64)
+![Platform Windows](https://img.shields.io/badge/Platform-Windows-244e64)
+![License MIT](https://img.shields.io/badge/License-MIT-527d69)
+
+</div>
+
+<div align="center">
+
+[Preview](#readme-preview) · [Technology stack](#readme-stack) · [License](#readme-license)
+
+</div>
+
+<a id="readme-preview"></a>
+
+## Preview
+
+![RAID — Preview](docs/images/preview.png)
+
+Actual WinForms simulator window with test data. No physical disks or controller are used.
+
+<a id="readme-stack"></a>
+
+## Technology stack
+
+| Component | Implementation | Source |
+| --- | --- | --- |
+| Interface | C# / .NET Framework / WinForms | [RaidPanel.cs](src/RaidPanel.cs) |
+| Core | Rust 2021; offline raidctl CLI; no external crates | [Cargo.toml](Cargo.toml) |
+| Simulation | Virtual disks in memory; no physical writes | [RaidPanel.cs](src/RaidPanel.cs) |
+| Tools | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
 
 Windows desktop application: C#, .NET Framework and WinForms, with an initial Rust reporting core. Double-click **Start.cmd** to build when necessary and open the panel through UAC. **Build.cmd** builds and verifies saved-fixture parsing, the simulation model and both window renderings without querying a controller. The panel does not need a maxView account, server or listening port. The current GUI is Russian.
 
@@ -77,3 +113,11 @@ This is an initial monitoring panel plus a separate simulator, not a full maxVie
 Original project code, artwork and documentation: [MIT](LICENSE), Copyright (c) 2026 **[d9911](https://github.com/d9911)**. Preserve the copyright notice and license when distributing substantial copies or binaries. Commercial use and closed derivatives are permitted.
 
 **ARCCONF, vendor DLLs, maxView, drivers and firmware are not MIT and must not be bundled on the authority of this project's license.** Obtain them separately under vendor terms; [third-party notices](THIRD-PARTY-NOTICES.md). Windows builds copy LICENSE and THIRD-PARTY-NOTICES.md alongside the EXE. No GitHub publication is claimed.
+
+<a id="readme-license"></a>
+
+## License
+
+Original project code: **[MIT](LICENSE)**. See the complete terms in the license file.
+
+Third-party tools, drivers and OS images retain their own licenses.

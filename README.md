@@ -1,8 +1,44 @@
-# RAID — панель Adaptec
+<div align="center">
 
-[English](README.en.md) · [Español](README.es.md)
+<img src="assets/icon.svg" alt="RAID Panel icon" width="88" height="88">
 
-![RAID Panel](assets/cover.svg)
+# RAID Panel
+
+**Диагностика только для чтения и отдельный симулятор RAID.**
+
+[English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
+
+![Desktop C# + WinForms](https://img.shields.io/badge/Desktop-C%23%20%2B%20WinForms-244e64)
+![Core Rust 2021](https://img.shields.io/badge/Core-Rust%202021-244e64)
+![Platform Windows](https://img.shields.io/badge/Platform-Windows-244e64)
+![License MIT](https://img.shields.io/badge/License-MIT-527d69)
+
+</div>
+
+<div align="center">
+
+[Интерфейс](#readme-preview) · [Стек технологий](#readme-stack) · [Лицензия](#readme-license)
+
+</div>
+
+<a id="readme-preview"></a>
+
+## Как выглядит приложение
+
+![RAID — Как выглядит приложение](docs/images/preview.png)
+
+Окно WinForms-симулятора на тестовых данных. Физические диски и контроллер не используются.
+
+<a id="readme-stack"></a>
+
+## Стек технологий
+
+| Компонент | Реализация | Источник |
+| --- | --- | --- |
+| Интерфейс | C# / .NET Framework / WinForms | [RaidPanel.cs](src/RaidPanel.cs) |
+| Ядро | Rust 2021; автономный CLI raidctl; без внешних crates | [Cargo.toml](Cargo.toml) |
+| Симуляция | Виртуальные диски в памяти; без записи на физические диски | [RaidPanel.cs](src/RaidPanel.cs) |
+| Инструменты | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
 
 Основной проект: `RAID`. Windows, C#, .NET Framework,
 WinForms. Двойной щелчок **Start.cmd** собирает при необходимости и открывает
@@ -106,3 +142,11 @@ ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, тольк
 ARCCONF, maxView, драйверы и DLL производителя под MIT не переводятся:
 [сторонние компоненты](THIRD-PARTY-NOTICES.md). Сборка Windows копирует LICENSE
 и THIRD-PARTY-NOTICES.md рядом с EXE. Публикация на GitHub не выполнялась.
+
+<a id="readme-license"></a>
+
+## Лицензия
+
+Собственный код проекта: **[MIT](LICENSE)**. Полные условия — в файле лицензии.
+
+Сторонние инструменты, драйверы и образы ОС сохраняют собственные лицензии.
