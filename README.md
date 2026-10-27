@@ -1,5 +1,9 @@
 # RAID — панель Adaptec
 
+[English](README.en.md) · [Español](README.es.md)
+
+![RAID Panel](assets/cover.svg)
+
 Основной проект: `RAID`. Windows, C#, .NET Framework,
 WinForms. Двойной щелчок **Start.cmd** собирает при необходимости и открывает
 панель через UAC. **Build.cmd** выполняет сборку и проверки без опроса контроллера.

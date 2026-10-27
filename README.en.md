@@ -1,0 +1,79 @@
+# RAID — Adaptec panel
+
+[Русский](README.md) · [Español](README.es.md)
+
+![RAID Panel](assets/cover.svg)
+
+Windows desktop application: C#, .NET Framework and WinForms, with an initial Rust reporting core. Double-click **Start.cmd** to build when necessary and open the panel through UAC. **Build.cmd** builds and verifies saved-fixture parsing, the simulation model and both window renderings without querying a controller. The panel does not need a maxView account, server or listening port. The current GUI is Russian.
+
+## Read-only hardware diagnostics
+
+Press **«Прочитать состояние»** (Read status) for a manual GETCONFIG query to controller 1 using the tested standalone official ARCCONF **3.07.23980**. Do not substitute the CLI bundled with maxView. Drivers, services, firmware and RAID settings are not changed by the panel.
+
+The interface reports controller status, temperature, mode, firmware and PHY limit; connector/lane rows include CN0–CN3, Channel ID, Device ID and PHY, plus the full controller response. The Sensors / cache protection tab separates controller and AFM/supercap temperatures and only associates a reported threshold with its source. Backup status, charge, health and voltage appear when available. Rust JSON includes sensors/backup_unit. See [hardware and sensors](docs/HARDWARE-AND-SENSORS.md).
+
+One panel instance; no automatic polling. Repeat reads in an instance are limited to once every 15 minutes. This does not block independent ARCCONF queries made by other applications.
+
+## Separate simulation
+
+**Simulate.cmd** opens the simulator without UAC, ARCCONF or physical disks. Sixteen in-memory disks support planning RAID 0/1/5/6/10/50/60, virtual creation, failure and recovery. Select slots, adjust free-disk sizes, choose a RAID level/name and groups for RAID50/60, calculate the plan, then explicitly create in simulation. Right-click an assigned disk for failure or replacement/recovery. Closing the window discards all simulation state.
+
+This is a configuration and failure model, not a block device: no files, partitions, disk images, shared folders or real hardware changes. Rebuilds are instantaneous; duration/performance is not modeled. It is not evidence that physical array workflows work. Details: [simulation guide](docs/SIMULATION.md).
+
+## Initial Rust core and roadmap
+
+[Roadmap](docs/PLAN.md) covers Windows/Ubuntu, caching, array management, SMB/Samba and Proxmox; these are planned areas, not completed features. [Research and licensing](docs/RESEARCH.md).
+
+The dependency-free Rust **raidctl** parses saved GETCONFIG reports without network access or RAID changes. Its monitoring cache at `data/cache` is not controller write-back cache. Imported reports have `live=false`, an unknown measurement time and age measured from import.
+
+On Windows without Make:
+
+```powershell
+.\Tasks.cmd doctor
+.\Tasks.cmd inspect
+.\Tasks.cmd cache-import
+.\Tasks.cmd cache-show
+.\Tasks.cmd test
+```
+
+With no input path, inspect/cache-import use the sanitized fixture: a demonstration, not a fresh measurement. For your own report:
+
+```powershell
+.\Tasks.cmd cache-import -InputFile 'C:\reports\controller.txt'
+```
+
+With Rust and GNU Make installed (Windows/Ubuntu target workflow):
+
+```sh
+make help
+make build
+make test
+make inspect INPUT=tests/fixtures/controller-empty.txt
+make cache-import INPUT=tests/fixtures/controller-empty.txt
+make cache-show
+```
+
+Cargo runs offline/frozen; install the toolchain beforehand. The Makefile does not install Make, Rust or drivers or download dependencies. Rust CLI build/execution, 10 tests and cache round-trip have been checked on Windows. Ubuntu build and execution through GNU Make remain unverified; no Ubuntu GUI exists.
+
+## Optional maxView tools
+
+**Configure-MaxView-Account.cmd** opens an explicit local Windows administrator account setup for `maxview`, with two masked password fields and UAC. This account is an administrator for all of Windows. It does not change your main account or save passwords in the project. An account previously created by the tool can have its password reset after confirmation. **Open-MaxView.cmd** opens the installed maxView login page. These tools are separate from read-only diagnostics; ordinary panel use does not require account creation.
+
+## Layout and limitations
+
+- `src/RaidPanel.cs`: Windows GUI; `src/lib.rs` and `src/main.rs`: Rust parser/CLI/cache.
+- `scripts/`: build and launch; Open-Portable-Panel.cmd belongs to a separate USB kit layout.
+- `vendor/arcconf/`: ignored local official CLI, DLLs and vendor license; obtain separately.
+- `tests/fixtures/`: sanitized saved controller response.
+- `bin/`: generated EXE and verification images; `assets/`: original artwork and ICO generator.
+- `docs/`: design history, diagnostics and limits.
+
+This is an initial monitoring panel plus a separate simulator, not a full maxView replacement. Real array creation/deletion, cache management, drive testing and firmware updates are not implemented. Physical drives were not connected for the documented hardware checks; attached-drive and real array workflows remain unverified. The build is unsigned; vendor CLI signature is checked at startup. Virtual disks do not emulate physical Adaptec ports. VM/DSM/Ubuntu work belongs to the separate vm-lab project.
+
+[Current status](docs/STATUS.md) · [History](docs/HISTORY.md). Icon integration was checked with fixture-only Windows build/render checks; this is not a new hardware health reading.
+
+## License and distribution
+
+Original project code, artwork and documentation: [MIT](LICENSE), Copyright (c) 2026 **[d9911](https://github.com/d9911)**. Preserve the copyright notice and license when distributing substantial copies or binaries. Commercial use and closed derivatives are permitted.
+
+**ARCCONF, vendor DLLs, maxView, drivers and firmware are not MIT and must not be bundled on the authority of this project's license.** Obtain them separately under vendor terms; [third-party notices](THIRD-PARTY-NOTICES.md). Windows builds copy LICENSE and THIRD-PARTY-NOTICES.md alongside the EXE. No GitHub publication is claimed.

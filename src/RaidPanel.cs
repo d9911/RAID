@@ -72,6 +72,7 @@ public sealed class PanelWindow : Form {
     bool busy;
     public PanelWindow(string backendPath) {
         backend = backendPath;
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Text = "Adaptec • RAID Panel"; Width = 1150; Height = 850; MinimumSize = new Size(950,720);
         BackColor = Back; ForeColor = Color.WhiteSmoke; Font = new Font("Segoe UI", 11);
         StartPosition = FormStartPosition.CenterScreen;

@@ -35,3 +35,4 @@ Thumbs.db
 .vs/
 *.swp
 # Cargo.lock IS committed for reproducible application builds.
+desktop.ini

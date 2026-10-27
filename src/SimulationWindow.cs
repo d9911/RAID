@@ -13,6 +13,7 @@ public sealed class SimulationWindow : Form {
     SimPlan plan;
     bool updating;
     public SimulationWindow() {
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Text = "RAID Panel • СИМУЛЯЦИЯ"; Width=1150; Height=850; MinimumSize=new Size(1000,750);
         Font=new Font("Segoe UI",10); StartPosition=FormStartPosition.CenterScreen;
         var layout=new TableLayoutPanel { Dock=DockStyle.Fill,Padding=new Padding(16),ColumnCount=1,RowCount=6 };
