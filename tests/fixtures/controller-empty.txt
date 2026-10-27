@@ -1,0 +1,279 @@
+Controllers found: 1
+----------------------------------------------------------------------
+Controller information
+----------------------------------------------------------------------
+   Controller Status                          : Optimal
+   Controller Mode                            : Simple Volume
+   Channel description                        : SAS/SATA
+   Controller Model                           : Adaptec ASR81605ZQ
+   Controller Alarm                           : Disabled
+   Temperature                                : 40 C/ 104 F (Normal)
+   Installed memory                           : 1024 MB
+   Host bus type                              : PCIe
+   Host bus speed                             : 8000 MHz
+   Host bus link width                        : 8 bit(s)/link(s)
+   Global task priority                       : High
+   Performance Mode                           : User Defined
+   PCI Device ID                              : 653
+   Stayawake period                           : Disabled
+   Spinup limit internal drives               : 0
+   Spinup limit external drives               : 0
+   Defunct disk drive count                   : 0
+   NCQ status                                 : Enabled
+   Statistics data collection mode            : Enabled
+   Monitor Log Severity Level                 : Informational
+   Global Max SAS Phy Link Rate               : 6 Gbps
+   Verify Write Setting                       : Disabled
+   Save Custom Defaults Setting               : Disabled
+   Smart Poll                                 : Enabled
+   Error Tunable Profile                      : Normal
+   Metadead Supported                         : Supported
+   Metadead                                   : False
+   --------------------------------------------------------
+   Cache Properties
+   --------------------------------------------------------
+   Controller Cache Preservation              : Enabled
+   Global Physical Device Write Cache Policy  : Drive Specific
+   --------------------------------------------------------
+   maxCache Properties
+   --------------------------------------------------------
+   SSDs assigned to maxCache pool             : Not Applicable
+   Maximum SSDs allowed in maxCache pool      : Not Applicable
+   maxCache flush and fetch rate              : Not Applicable
+   maxCache Read, Write Balance Factor        : Not Applicable
+   maxCache Dirty Page Threshold              : Not Applicable
+   --------------------------------------------------------
+   RAID Properties
+   --------------------------------------------------------
+   Logical devices/Failed/Degraded            : 0/0/0
+   Copyback                                   : Disabled
+   Automatic Failover                         : Enabled
+   Background consistency check               : Disabled
+   Background consistency check period        : 0
+   --------------------------------------------------------
+   Controller BIOS Setting Information
+   --------------------------------------------------------
+   Runtime BIOS                               : Enabled
+   Array BBS Support                          : Disabled
+   Physical Drives Displayed during POST      : Disabled
+   Backplane Mode                             : IBPI
+   BIOS Halt on Missing Drive Count           : 255
+   --------------------------------------------------------
+   Controller Version Information
+   --------------------------------------------------------
+   BIOS                                       : 7.17-0 (33512)
+   Firmware                                   : 7.17-0 (33512)
+   Driver                                     : 7.5-0 (32048)
+   Boot Flash                                 : 7.17-0 (33512)
+   CPLD (Load version/ Flash version)         : 12/ 12
+   SEEPROM (Load version/ Flash version)      : 1/ 1
+   FCT Custom Init String Version             : 0x0
+
+   --------------------------------------------------------
+   Controller Cache Backup Unit Information
+   --------------------------------------------------------
+
+    Overall Backup Unit Status                : Ready
+
+         Backup Unit Type                     : AFM-700/700LP
+         Non-Volatile Storage Status          : Ready
+         Supercap Status                      : Ready
+
+         -------------------------------------
+         Supercap Information                 
+         -------------------------------------
+         Current Temperature                  : 42 deg C
+         Threshold Temperature                : 55 deg C
+         Life-time Temperature Recorded       
+         (Min/Max)                            : -59 deg C/ 51 deg C
+
+         Voltage(Present/Max)                 : 4940 mV/ 5302 mV
+         Life-time Max Voltage Recorded       : 5070 mV
+
+         Current Drawn(Present/Max)           : 5 mA/ 560 mA
+         Health                               : 91 percent
+         Charge Level                         : 100 percent
+         Estimated Life-time                  : 5 Years, 0 Month
+
+         Learn Status                         : Idle
+         Next Scheduled Learn Cycle           : 205 hours
+
+         Present Capacitance                  : 273 farads
+   --------------------------------------------------------
+   Connector information
+                     
+   --------------------------------------------------------
+   Connector #0                               
+      Connector Name                          : CN0
+
+      ----------------------------------------
+   Lane Information                           
+      ----------------------------------------
+      Lane #0                                 
+         Channel ID                           : 0
+         Device ID                            : 0
+         PHY Identifier                       : 11
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #1                                 
+         Channel ID                           : 0
+         Device ID                            : 1
+         PHY Identifier                       : 9
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #2                                 
+         Channel ID                           : 0
+         Device ID                            : 2
+         PHY Identifier                       : 10
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #3                                 
+         Channel ID                           : 0
+         Device ID                            : 3
+         PHY Identifier                       : 8
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+
+   Connector #1                               
+      Connector Name                          : CN1
+
+      ----------------------------------------
+   Lane Information                           
+      ----------------------------------------
+      Lane #0                                 
+         Channel ID                           : 0
+         Device ID                            : 4
+         PHY Identifier                       : 12
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #1                                 
+         Channel ID                           : 0
+         Device ID                            : 5
+         PHY Identifier                       : 14
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #2                                 
+         Channel ID                           : 0
+         Device ID                            : 6
+         PHY Identifier                       : 13
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #3                                 
+         Channel ID                           : 0
+         Device ID                            : 7
+         PHY Identifier                       : 15
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+
+   Connector #2                               
+      Connector Name                          : CN2
+
+      ----------------------------------------
+   Lane Information                           
+      ----------------------------------------
+      Lane #0                                 
+         Channel ID                           : 0
+         Device ID                            : 8
+         PHY Identifier                       : 4
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #1                                 
+         Channel ID                           : 0
+         Device ID                            : 9
+         PHY Identifier                       : 5
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #2                                 
+         Channel ID                           : 0
+         Device ID                            : 10
+         PHY Identifier                       : 7
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #3                                 
+         Channel ID                           : 0
+         Device ID                            : 11
+         PHY Identifier                       : 6
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+
+   Connector #3                               
+      Connector Name                          : CN3
+
+      ----------------------------------------
+   Lane Information                           
+      ----------------------------------------
+      Lane #0                                 
+         Channel ID                           : 0
+         Device ID                            : 12
+         PHY Identifier                       : 3
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #1                                 
+         Channel ID                           : 0
+         Device ID                            : 13
+         PHY Identifier                       : 2
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #2                                 
+         Channel ID                           : 0
+         Device ID                            : 14
+         PHY Identifier                       : 0
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+      Lane #3                                 
+         Channel ID                           : 0
+         Device ID                            : 15
+         PHY Identifier                       : 1
+         -------------------------------------
+         Lane SAS Phy Information             
+         -------------------------------------
+
+
+
+----------------------------------------------------------------------
+Logical device information
+----------------------------------------------------------------------
+   No logical devices configured
+
+----------------------------------------------------------------------
+Physical Device information
+----------------------------------------------------------------------
+      No physical drives attached
+
+----------------------------------------------------------------------
+maxCache 3.0 information
+----------------------------------------------------------------------
+ No maxCache 3.0 found
+
+
+Command completed successfully.

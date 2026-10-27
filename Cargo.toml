@@ -1,0 +1,10 @@
+[package]
+name = "raidctl"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["d9911"]
+description = "Offline local Adaptec snapshot reader and cache"
+publish = false
+
+[dependencies]
