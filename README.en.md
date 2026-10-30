@@ -1,33 +1,38 @@
-<div align="center">
-
-<img src="assets/icon.svg" alt="RAID Panel icon" width="88" height="88">
-
 # RAID Panel
 
-**Read-only diagnostics and a separate RAID simulator.**
+<img src="assets/icon.svg" alt="RAID Panel icon" width="112">
 
 [English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
 
-![Desktop C# + WinForms](https://img.shields.io/badge/Desktop-C%23%20%2B%20WinForms-244e64)
-![Core Rust 2021](https://img.shields.io/badge/Core-Rust%202021-244e64)
-![Platform Windows](https://img.shields.io/badge/Platform-Windows-244e64)
-![License MIT](https://img.shields.io/badge/License-MIT-527d69)
+![Rust 2021](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
+![UI C# / WinForms](https://img.shields.io/badge/UI-C%23%20%2F%20WinForms-512BD4?logo=dotnet&logoColor=white)
+![CLI Offline reports](https://img.shields.io/badge/CLI-Offline%20reports-4472C4)
+[![License MIT](https://img.shields.io/badge/License-MIT-22A669)](LICENSE)
 
-</div>
+Read-only diagnostics and a separate RAID simulator.
 
-<div align="center">
+<details>
+<summary>Contents</summary>
 
-[Preview](#readme-preview) · [Technology stack](#readme-stack) · [License](#readme-license)
+[Features](#readme-features) · [Technology stack](#readme-stack) · [Quick start](#readme-start) · [Read-only hardware diagnostics](#readme-detail-01) · [Separate simulation](#readme-detail-02) · [Initial Rust core and roadmap](#readme-detail-03) · [Optional maxView tools](#readme-detail-04) · [Layout and limitations](#readme-detail-05) · [License and distribution](#readme-detail-06) · [Simple platform launch](#readme-detail-07) · [Author](#readme-author) · [License](#readme-license)
 
-</div>
+</details>
 
 <a id="readme-preview"></a>
-
-## Preview
 
 ![RAID — Preview](docs/images/preview.png)
 
 Actual WinForms simulator window with test data. No physical disks or controller are used.
+
+<a id="readme-features"></a>
+
+## Features
+
+| Feature | Behavior |
+| --- | --- |
+| Hardware diagnostics | Windows panel reads ARCCONF reports; no automatic polling |
+| Simulation | Separate in-memory virtual disk model |
+| Offline CLI | Rust parses saved controller reports |
 
 <a id="readme-stack"></a>
 
@@ -40,7 +45,23 @@ Actual WinForms simulator window with test data. No physical disks or controller
 | Simulation | Virtual disks in memory; no physical writes | [RaidPanel.cs](src/RaidPanel.cs) |
 | Tools | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
 
+<a id="readme-start"></a>
+
+## Quick start
+
+| System | Start |
+| --- | --- |
+| Windows | `Start.bat` |
+| macOS | `sh Start.command` |
+| Ubuntu | `sh start.sh` |
+
+Read [launcher modes and prerequisites](docs/PORTABLE-START.md) before starting. macOS native execution remains unverified.
+
+Windows opens the simulator; POSIX runs the offline Rust fixture CLI. Neither is a new hardware check.
+
 Windows desktop application: C#, .NET Framework and WinForms, with an initial Rust reporting core. Double-click **Start.cmd** to build when necessary and open the panel through UAC. **Build.cmd** builds and verifies saved-fixture parsing, the simulation model and both window renderings without querying a controller. The panel does not need a maxView account, server or listening port. The current GUI is Russian.
+
+<a id="readme-detail-01"></a>
 
 ## Read-only hardware diagnostics
 
@@ -50,11 +71,15 @@ The interface reports controller status, temperature, mode, firmware and PHY lim
 
 One panel instance; no automatic polling. Repeat reads in an instance are limited to once every 15 minutes. This does not block independent ARCCONF queries made by other applications.
 
+<a id="readme-detail-02"></a>
+
 ## Separate simulation
 
 **Simulate.cmd** opens the simulator without UAC, ARCCONF or physical disks. Sixteen in-memory disks support planning RAID 0/1/5/6/10/50/60, virtual creation, failure and recovery. Select slots, adjust free-disk sizes, choose a RAID level/name and groups for RAID50/60, calculate the plan, then explicitly create in simulation. Right-click an assigned disk for failure or replacement/recovery. Closing the window discards all simulation state.
 
 This is a configuration and failure model, not a block device: no files, partitions, disk images, shared folders or real hardware changes. Rebuilds are instantaneous; duration/performance is not modeled. It is not evidence that physical array workflows work. Details: [simulation guide](docs/SIMULATION.md).
+
+<a id="readme-detail-03"></a>
 
 ## Initial Rust core and roadmap
 
@@ -91,9 +116,13 @@ make cache-show
 
 Cargo runs offline/frozen; install the toolchain beforehand. The Makefile does not install Make, Rust or drivers or download dependencies. Rust CLI build/execution, 10 tests and cache round-trip have been checked on Windows. Ubuntu build and execution through GNU Make remain unverified; no Ubuntu GUI exists.
 
+<a id="readme-detail-04"></a>
+
 ## Optional maxView tools
 
 **Configure-MaxView-Account.cmd** opens an explicit local Windows administrator account setup for `maxview`, with two masked password fields and UAC. This account is an administrator for all of Windows. It does not change your main account or save passwords in the project. An account previously created by the tool can have its password reset after confirmation. **Open-MaxView.cmd** opens the installed maxView login page. These tools are separate from read-only diagnostics; ordinary panel use does not require account creation.
+
+<a id="readme-detail-05"></a>
 
 ## Layout and limitations
 
@@ -108,11 +137,25 @@ This is an initial monitoring panel plus a separate simulator, not a full maxVie
 
 [Current status](docs/STATUS.md) · [History](docs/HISTORY.md). Icon integration was checked with fixture-only Windows build/render checks; this is not a new hardware health reading.
 
+<a id="readme-detail-06"></a>
+
 ## License and distribution
 
 Original project code, artwork and documentation: [MIT](LICENSE), Copyright (c) 2026 **[d9911](https://github.com/d9911)**. Preserve the copyright notice and license when distributing substantial copies or binaries. Commercial use and closed derivatives are permitted.
 
 **ARCCONF, vendor DLLs, maxView, drivers and firmware are not MIT and must not be bundled on the authority of this project's license.** Obtain them separately under vendor terms; [third-party notices](THIRD-PARTY-NOTICES.md). Windows builds copy LICENSE and THIRD-PARTY-NOTICES.md alongside the EXE. No GitHub publication is claimed.
+
+<a id="readme-detail-07"></a>
+
+## Simple platform launch
+
+Windows: `Start.bat`. macOS: `sh Start.command`. Ubuntu: `sh start.sh`. Modes, prerequisites and exceptions: [launcher guide](docs/PORTABLE-START.md).
+
+<a id="readme-author"></a>
+
+## Author
+
+[d9911](https://github.com/d9911) · [d9911.org](https://d9911.org).
 
 <a id="readme-license"></a>
 

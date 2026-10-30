@@ -1,33 +1,38 @@
-<div align="center">
-
-<img src="assets/icon.svg" alt="RAID Panel icon" width="88" height="88">
-
 # RAID Panel
 
-**Диагностика только для чтения и отдельный симулятор RAID.**
+<img src="assets/icon.svg" alt="RAID Panel icon" width="112">
 
 [English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
 
-![Desktop C# + WinForms](https://img.shields.io/badge/Desktop-C%23%20%2B%20WinForms-244e64)
-![Core Rust 2021](https://img.shields.io/badge/Core-Rust%202021-244e64)
-![Platform Windows](https://img.shields.io/badge/Platform-Windows-244e64)
-![License MIT](https://img.shields.io/badge/License-MIT-527d69)
+![Rust 2021](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
+![UI C# / WinForms](https://img.shields.io/badge/UI-C%23%20%2F%20WinForms-512BD4?logo=dotnet&logoColor=white)
+![CLI Offline reports](https://img.shields.io/badge/CLI-Offline%20reports-4472C4)
+[![License MIT](https://img.shields.io/badge/License-MIT-22A669)](LICENSE)
 
-</div>
+Диагностика только для чтения и отдельный симулятор RAID.
 
-<div align="center">
+<details>
+<summary>Содержание</summary>
 
-[Интерфейс](#readme-preview) · [Стек технологий](#readme-stack) · [Лицензия](#readme-license)
+[Возможности](#readme-features) · [Стек технологий](#readme-stack) · [Быстрый запуск](#readme-start) · [План и новое общее ядро](#readme-detail-01) · [Структура](#readme-detail-02) · [Что уже работает](#readme-detail-03) · [Ограничения](#readme-detail-04) · [Лицензия и авторство](#readme-detail-05) · [Простой запуск по системам](#readme-detail-06) · [Автор](#readme-author) · [Лицензия](#readme-license)
 
-</div>
+</details>
 
 <a id="readme-preview"></a>
-
-## Как выглядит приложение
 
 ![RAID — Как выглядит приложение](docs/images/preview.png)
 
 Окно WinForms-симулятора на тестовых данных. Физические диски и контроллер не используются.
+
+<a id="readme-features"></a>
+
+## Возможности
+
+| Возможность | Поведение |
+| --- | --- |
+| Диагностика | Windows-панель читает ARCCONF; без автоматического опроса |
+| Симуляция | Отдельная модель виртуальных дисков в памяти |
+| Офлайн CLI | Rust разбирает сохранённые отчёты контроллера |
 
 <a id="readme-stack"></a>
 
@@ -39,6 +44,20 @@
 | Ядро | Rust 2021; автономный CLI raidctl; без внешних crates | [Cargo.toml](Cargo.toml) |
 | Симуляция | Виртуальные диски в памяти; без записи на физические диски | [RaidPanel.cs](src/RaidPanel.cs) |
 | Инструменты | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
+
+<a id="readme-start"></a>
+
+## Быстрый запуск
+
+| Система | Запуск |
+| --- | --- |
+| Windows | `Start.bat` |
+| macOS | `sh Start.command` |
+| Ubuntu | `sh start.sh` |
+
+Перед запуском прочитайте [режимы и требования](docs/PORTABLE-START.md). Запуск на настоящем Mac не проверен.
+
+Windows открывает симулятор; POSIX запускает Rust CLI на сохранённом примере. Это не новая аппаратная проверка.
 
 Основной проект: `RAID`. Windows, C#, .NET Framework,
 WinForms. Двойной щелчок **Start.cmd** собирает при необходимости и открывает
@@ -54,6 +73,8 @@ WinForms. Двойной щелчок **Start.cmd** собирает при не
 основной пользователь не меняется. Пароли не сохраняются в проекте. Если созданная
 этим инструментом учётная запись уже есть, доступен явный сброс её пароля с подтверждением.
 **Open-MaxView.cmd** просто открывает страницу входа установленного maxView.
+
+<a id="readme-detail-01"></a>
 
 ## План и новое общее ядро
 
@@ -98,6 +119,8 @@ Ubuntu сборка и выполнение через GNU Make ещё не пр
 ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, только чтение. Никакие
 драйверы, службы или параметры RAID при запуске проекта не меняются.
 
+<a id="readme-detail-02"></a>
+
 ## Структура
 
 - `src/RaidPanel.cs` — действующий Windows GUI; `src/lib.rs`, `src/main.rs` — Rust parser/CLI/cache.
@@ -106,6 +129,8 @@ ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, тольк
 - `tests/fixtures/` — обезличенный реальный ответ контроллера.
 - `bin/` — собираемый EXE и проверочное изображение, не исходники.
 - `docs/` — история решений, диагностика и ограничения.
+
+<a id="readme-detail-03"></a>
 
 ## Что уже работает
 
@@ -119,6 +144,8 @@ ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, тольк
 Один экземпляр панели, без автоопроса; повторное чтение в экземпляре не чаще
 раза в 15 минут. Параллельные внешние ARCCONF-запросы это не блокирует.
 
+<a id="readme-detail-04"></a>
+
 ## Ограничения
 
 Это начальная панель мониторинга и отдельная симуляция, не полная замена maxView.
@@ -131,6 +158,8 @@ ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, тольк
 Состояние и следующие шаги: [docs/STATUS.md](docs/STATUS.md).
 Даты и изменения: [docs/HISTORY.md](docs/HISTORY.md).
 
+<a id="readme-detail-05"></a>
+
 ## Лицензия и авторство
 
 Собственный код проекта — [MIT](LICENSE), Copyright (c) 2026 **d9911**
@@ -142,6 +171,18 @@ ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, тольк
 ARCCONF, maxView, драйверы и DLL производителя под MIT не переводятся:
 [сторонние компоненты](THIRD-PARTY-NOTICES.md). Сборка Windows копирует LICENSE
 и THIRD-PARTY-NOTICES.md рядом с EXE. Публикация на GitHub не выполнялась.
+
+<a id="readme-detail-06"></a>
+
+## Простой запуск по системам
+
+Windows: `Start.bat`. macOS: `sh Start.command`. Ubuntu: `sh start.sh`. Режимы, требования и исключения: [инструкция](docs/PORTABLE-START.md).
+
+<a id="readme-author"></a>
+
+## Автор
+
+[d9911](https://github.com/d9911) · [d9911.org](https://d9911.org).
 
 <a id="readme-license"></a>
 
