@@ -3,10 +3,13 @@ param(
     [string]$InputFile
 )
 $ErrorActionPreference='Stop'
-$projectRoot=Split-Path $PSScriptRoot -Parent
+$appRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$projectRoot=Join-Path $appRoot 'raidctl'
+# Resolve the report against the caller's folder before moving to the crate.
+if ($InputFile) { $InputFile=(Resolve-Path -LiteralPath $InputFile).ProviderPath }
 Set-Location -LiteralPath $projectRoot
 if ($Task -eq 'help') {
-    Write-Host 'Tasks.cmd build | test | doctor | inspect [file] | cache-import [file] | cache-show file'
+    Write-Host 'Raidctl.cmd inspect [file] | cache-import [file] | cache-show [file] | doctor | build | test'
     Write-Host 'Offline only. No toolchain/dependency downloads, driver installation or RAID changes.'
     exit 0
 }
@@ -19,7 +22,7 @@ if (Test-Path -LiteralPath (Join-Path $installed 'cargo.exe')) {
     $cargoPath=Join-Path $installed 'cargo.exe'
     $env:RUSTC=Join-Path $installed 'rustc.exe'; $env:RUSTDOC=Join-Path $installed 'rustdoc.exe'
 }
-if (!$cargoPath) { throw 'Rust is not installed. See docs/PLAN.md. Nothing downloaded.' }
+if (!$cargoPath) { throw 'Rust is not installed. Get it at https://www.rust-lang.org/tools/install Nothing downloaded.' }
 if ($Task -eq 'test') {
     $env:TEMP=Join-Path $projectRoot 'data\test-temp'
     $env:TMP=$env:TEMP

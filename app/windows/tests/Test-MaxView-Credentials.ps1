@@ -1,11 +1,11 @@
 # Synthetic regression tests. Never calls ADSI or changes a Windows account.
 $ErrorActionPreference='Stop'
-. (Join-Path $PSScriptRoot 'MaxView-Credentials.ps1')
+. (Join-Path (Split-Path $PSScriptRoot -Parent) 'scripts\MaxView-Credentials.ps1')
 function Assert-True($Value,[string]$Message){if(!$Value){throw $Message}}
 $ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $testRoot=Join-Path ([IO.Path]::GetTempPath()) ('raid-maxview-test-'+[Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $testRoot | Out-Null
-$realEnv=Join-Path (Split-Path $PSScriptRoot -Parent) '.env'
+$realEnv=[IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot,'..','..','..','.env'))
 $realHash=if(Test-Path -LiteralPath $realEnv){(Get-FileHash -LiteralPath $realEnv -Algorithm SHA256).Hash}else{$null}
 try {
     $envPath=Join-Path $testRoot '.env'

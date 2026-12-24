@@ -6,7 +6,7 @@ It does not relicense third-party software, documentation or trademarks.
 
 Microchip / Microsemi / Adaptec ARCCONF, its DLLs, maxView Storage Manager,
 drivers and firmware remain subject to their respective vendor licenses.
-Local files under vendor/arcconf are excluded from Git. The vendor License.txt
+Local files under app/windows/vendor/arcconf are excluded from Git. The vendor License.txt
 must be preserved; the project's MIT license does not authorize redistribution
 of those files. Obtain vendor software separately under its own terms.
 

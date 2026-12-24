@@ -1,38 +1,41 @@
-/bin/
-/vendor/arcconf/
-/data/
-*.user
-/target/
-/dist/
-/build/
-/reports/
-/cache/
-/state/
-/backups/
-/images/
-/machines/
+# Build output and local data
+/app/windows/bin/
+/app/windows/vendor/arcconf/
+/app/raidctl/target/
+/app/raidctl/data/
 /.local/
+/docs/archive/
+
+# Secrets and machine reports
 .env
 .env.*
 !.env.example
+*.env.pending-*
 *.log
-*.pid
-*.lock.tmp
 *.dmp
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Disk images
+*.iso
+*.img
 *.vhd
 *.vhdx
 *.vmdk
 *.qcow2
-*.iso
-*.img
-*.pfx
-*.p12
-*.key
-*.pem
-.DS_Store
-Thumbs.db
+
+# Editors and system files
 .idea/
 .vs/
+.vscode/
 *.swp
-# Cargo.lock IS committed for reproducible application builds.
+*.user
 desktop.ini
+.DS_Store
+Thumbs.db
+
+# Local work rules
+AGENTS.md
+Maintain.cmd

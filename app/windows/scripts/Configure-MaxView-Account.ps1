@@ -3,7 +3,9 @@
 param([switch]$Elevated,[string]$OwnerSid)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'MaxView-Credentials.ps1')
-$envPath=Join-Path (Split-Path $PSScriptRoot -Parent) '.env'
+# .env lives in the project root, three levels above this script.
+$projectRoot=[IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot,'..','..','..'))
+$envPath=Join-Path $projectRoot '.env'
 $accountDescription='Local admin for maxView Storage Manager'
 if($accountDescription.Length -gt 48){throw 'Account description exceeds Windows limit (48).'}
 Add-Type -AssemblyName System.Windows.Forms
