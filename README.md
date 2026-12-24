@@ -1,199 +1,154 @@
-# RAID Panel
+<div align="center">
+  <img src="app/assets/icon.svg" width="104" height="104" alt="RAID Panel">
 
-<img src="assets/icon.svg" alt="RAID Panel icon" width="112">
+  # RAID Panel
 
-[English](README.en.md) · [Русский](README.md) · [Español](README.es.md)
+  **See what your Adaptec controller reports. Practise RAID without risking a disk.**
 
-![Rust 2021](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
-![UI C# / WinForms](https://img.shields.io/badge/UI-C%23%20%2F%20WinForms-512BD4?logo=dotnet&logoColor=white)
-![CLI Offline reports](https://img.shields.io/badge/CLI-Offline%20reports-4472C4)
-[![License MIT](https://img.shields.io/badge/License-MIT-22A669)](LICENSE)
+  A read-only Windows panel, a 16-disk simulator and an offline command-line tool.
 
-Диагностика только для чтения и отдельный симулятор RAID.
+  [English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
-<details>
-<summary>Содержание</summary>
+  [![Try the simulator](https://img.shields.io/badge/Try%20the%20simulator-Simulator.cmd-6fd9c4?style=for-the-badge&labelColor=171923)](#try-the-simulator)
+  [![License MIT](https://img.shields.io/badge/License-MIT-22A669)](LICENSE)
 
-[Возможности](#readme-features) · [Стек технологий](#readme-stack) · [Быстрый запуск](#readme-start) · [План и новое общее ядро](#readme-detail-01) · [Структура](#readme-detail-02) · [Что уже работает](#readme-detail-03) · [Ограничения](#readme-detail-04) · [Лицензия и авторство](#readme-detail-05) · [Простой запуск по системам](#readme-detail-06) · [Автор](#readme-author) · [Лицензия](#readme-license)
+  ![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white) ![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white) ![WinForms](https://img.shields.io/badge/WinForms-0078D4)
 
-</details>
+</div>
 
-<a id="readme-preview"></a>
-
-![RAID — Как выглядит приложение](docs/images/preview.png)
-
-Окно WinForms-симулятора на тестовых данных. Физические диски и контроллер не используются.
-
-<a id="readme-features"></a>
-
-Для самостоятельной смены пароля maxView запустите
-[`Change-MaxView-Password.cmd`](Change-MaxView-Password.cmd), подтвердите UAC и
-введите новый пароль дважды. После подтверждения он сохранится в локальной
-игнорируемой `.env` с ограниченными правами Windows. Пароль не передаётся
-аргументом команды. Существующий `Configure-MaxView-Account.cmd` открывает то же окно.
-
-## Возможности
-
-| Возможность | Поведение |
+| Simulator: a mirror with one failed disk | Panel: temperatures and cache protection |
 | --- | --- |
-| Диагностика | Windows-панель читает ARCCONF; без автоматического опроса |
-| Симуляция | Отдельная модель виртуальных дисков в памяти |
-| Офлайн CLI | Rust разбирает сохранённые отчёты контроллера |
+| ![RAID simulator](docs/images/simulator.png) | ![Diagnostics panel](docs/images/panel.png) |
 
-<a id="readme-stack"></a>
+<sub>The windows are in Russian for now. The panel shows a saved report, not a live reading.</sub>
 
-## Стек технологий
+## What is inside
 
-| Компонент | Реализация | Источник |
+| 🧪 Simulator | 🩺 Panel | ⌨️ raidctl |
 | --- | --- | --- |
-| Интерфейс | C# / .NET Framework / WinForms | [RaidPanel.cs](src/RaidPanel.cs) |
-| Ядро | Rust 2021; автономный CLI raidctl; без внешних crates | [Cargo.toml](Cargo.toml) |
-| Симуляция | Виртуальные диски в памяти; без записи на физические диски | [RaidPanel.cs](src/RaidPanel.cs) |
-| Инструменты | PowerShell / Adaptec ARCCONF | [Build.ps1](scripts/Build.ps1) |
+| Build arrays from 16 virtual disks, break them and recover. Everything lives in memory. | Reads status, temperature, firmware and 16 lanes of an Adaptec controller. Changes nothing. | Turns a saved controller report into JSON and keeps snapshots. Works offline. |
 
-<a id="readme-start"></a>
+## Try the simulator
 
-## Быстрый запуск
+On Windows, double-click **`commands/windows/Simulator.cmd`**. No controller, no administrator rights and no downloads: it builds with the .NET Framework that comes with Windows.
 
-| Система | Запуск |
+1. Tick the disks and choose a RAID level.
+2. Calculate the plan: capacity and allowed failures.
+3. Create the array, then right-click a disk to fail or replace it.
+
+| RAID | Disks | Failures allowed | Usable disks |
+| --- | --- | --- | --- |
+| 0 | from 1 | 0 | N |
+| 1 | 2 | 1 | 1 |
+| 5 | from 3 | 1 | N − 1 |
+| 6 | from 4 | 2 | N − 2 |
+| 10 | from 4, even | one per pair | N / 2 |
+| 50 | 2+ × 3+ | one per group | N − groups |
+| 60 | 2+ × 4+ | two per group | N − 2 × groups |
+
+The rules in detail (in Russian): [simulation guide](docs/SIMULATION.md).
+
+## Commands
+
+Everything you can start is in the [commands](commands) folder, sorted by system.
+
+| Windows: double-click | What it does |
 | --- | --- |
-| Windows | `Start.bat` |
-| macOS | `sh Start.command` |
-| Ubuntu | `sh start.sh` |
+| `Simulator.cmd` | RAID simulator, safe for any computer |
+| `Panel.cmd` | reads a real Adaptec controller |
+| `Raidctl.cmd` | turns a saved report into JSON |
+| `maxView-password.cmd` | creates the `maxview` account or sets a new password |
+| `maxView-open.cmd` | opens the maxView login page |
+| `Build-and-check.cmd` | builds the app and checks it |
 
-Перед запуском прочитайте [режимы и требования](docs/PORTABLE-START.md). Запуск на настоящем Mac не проверен.
+| System | Report tool | Tests |
+| --- | --- | --- |
+| macOS | `sh commands/macos/raidctl.command` | `sh commands/macos/test.command` |
+| Ubuntu and other Linux | `sh commands/linux/raidctl.sh` | `sh commands/linux/test.sh` |
 
-Windows открывает симулятор; POSIX запускает Rust CLI на сохранённом примере. Это не новая аппаратная проверка.
+The windows of the simulator and the panel work only on Windows.
 
-Основной проект: `01-main\RAID`. Windows, C#, .NET Framework,
-WinForms. Двойной щелчок **Start.cmd** собирает при необходимости и открывает
-панель через UAC. **Build.cmd** выполняет сборку и проверки без опроса контроллера.
-Никакого логина maxView, сервера или открытого порта для панели не требуется.
+## raidctl
 
-**Simulate.cmd** запускает отдельный симулятор без UAC: 16 тестовых дисков,
-планирование RAID 0/1/5/6/10/50/60, создание в памяти, отказ и восстановление.
-Инструкция: [docs/SIMULATION.md](docs/SIMULATION.md). Реальные носители не меняются.
+![raidctl reads a saved controller report](docs/demo.gif)
 
-**Configure-MaxView-Account.cmd** открывает окно создания локального администратора
-`maxview` с вводом пароля дважды. Нужен UAC. Это администратор всей Windows;
-основной пользователь не меняется. Пароли не сохраняются в проекте. Если созданная
-этим инструментом учётная запись уже есть, доступен явный сброс её пароля с подтверждением.
-**Open-MaxView.cmd** просто открывает страницу входа установленного maxView.
-
-<a id="readme-detail-01"></a>
-
-## План и новое общее ядро
-
-Полный план Windows/Ubuntu, кэша, управления массивами, SMB/Samba и Proxmox:
-**[docs/PLAN.md](docs/PLAN.md)**. Найденные открытые решения и лицензии:
-[docs/RESEARCH.md](docs/RESEARCH.md).
-
-Добавлено начальное ядро **Rust / raidctl** без внешних crates. Работает с
-сохранёнными GETCONFIG, не обращается в сеть и не меняет RAID. Кэш мониторинга
-не является write-back кэшем контроллера. Он хранится в `data/cache`, не в Git.
-Импорт имеет `live=false`, время измерения неизвестно, возраст считается от импорта.
-
-Без Make на Windows:
-
-```powershell
-.\Tasks.cmd doctor
-.\Tasks.cmd inspect
-.\Tasks.cmd cache-import
-.\Tasks.cmd cache-show
-.\Tasks.cmd test
-```
-
-Без пути inspect/cache-import используют обезличенную фикстуру; это демонстрация,
-а не новое измерение. Свой отчёт: `Tasks.cmd cache-import -InputFile 'C:\reports\controller.txt'`.
-С installed Rust и GNU Make на Windows/Ubuntu:
+You need [Rust](https://www.rust-lang.org/tools/install). There are no other dependencies. Without arguments the tool shows the sample report; to read your own:
 
 ```sh
-make help
-make build
-make test
-make inspect INPUT=tests/fixtures/controller-empty.txt
-make cache-import INPUT=tests/fixtures/controller-empty.txt
-make cache-show
+sh commands/linux/raidctl.sh inspect report.txt
 ```
 
-Cargo запускается offline/frozen, toolchain должен быть установлен заранее.
-Makefile не ставит Make/Rust/драйверы и не загружает зависимости. Rust CLI
-собран/запущен на Windows, прошли 10 тестов и проверка cache round-trip.
-Ubuntu сборка и выполнение через GNU Make ещё не проверены.
+On Windows: `commands\windows\Raidctl.cmd inspect C:\reports\report.txt`.
 
-В окне нажмите «Прочитать состояние». Используется официальный самостоятельный
-ARCCONF 3.07.23980. Контроллер 1, команда GETCONFIG, только чтение. Никакие
-драйверы, службы или параметры RAID при запуске проекта не меняются.
+| Command | What it does |
+| --- | --- |
+| `inspect FILE` | prints a saved `GETCONFIG` report as JSON |
+| `cache-import FILE` | saves the report without serial numbers |
+| `cache-show` | shows the latest snapshot and its age |
+| `doctor` | lists what this build can do |
 
-<a id="readme-detail-02"></a>
+## Panel for a real controller
 
-## Структура
+1. Get the official **ARCCONF 3.07.23980** from Microchip and put it in `app/windows/vendor/arcconf` ([instructions](app/windows/vendor/README.md)).
+2. Double-click `commands/windows/Panel.cmd` and allow administrator rights.
+3. Press **«Прочитать состояние»** (Read status).
 
-- `src/RaidPanel.cs` — действующий Windows GUI; `src/lib.rs`, `src/main.rs` — Rust parser/CLI/cache.
-- `scripts/` — сборка и запуск; Open-Portable-Panel.cmd относится к структуре USB-комплекта.
-- `vendor/arcconf/` — локальная копия официального ARCCONF с DLL и лицензией.
-- `tests/fixtures/` — обезличенный реальный ответ контроллера.
-- `bin/` — собираемый EXE и проверочное изображение, не исходники.
-- `docs/` — история решений, диагностика и ограничения.
+The panel only reads, never polls by itself, and repeats a reading no more than once in 15 minutes. It checks the signature of ARCCONF at start.
 
-<a id="readme-detail-03"></a>
+## Reset the maxView password
 
-## Что уже работает
+**maxView Storage Manager** is the vendor's own program for Adaptec controllers. It opens in the browser at `https://127.0.0.1:8443` and asks for a login. That login is **a Windows account**, not a password of the controller, the array or the disks. So a forgotten password is changed in Windows, and the old one is not needed.
 
-Вкладка «Датчики / защита кэша»: раздельно температура контроллера и AFM/supercap,
-порог только для источника, который его сообщил, состояние, заряд, ресурс и
-напряжение модуля. JSON Rust включает sensors/backup_unit. Описание платы и
-фотографий: [docs/HARDWARE-AND-SENSORS.md](docs/HARDWARE-AND-SENSORS.md).
+`maxView-password.cmd` does it for a separate account named `maxview`:
 
-Чтение состояния, температуры, режима, прошивки и лимита PHY; таблица реальных
-линий CN0–CN3, lane, Channel ID, Device ID, PHY; полный ответ контроллера.
-Один экземпляр панели, без автоопроса; повторное чтение в экземпляре не чаще
-раза в 15 минут. Параллельные внешние ARCCONF-запросы это не блокирует.
+1. Double-click `commands/windows/maxView-password.cmd` and allow administrator rights.
+2. Type a new password twice and press **Change password and save**. If the account does not exist yet, the button says **Create maxview admin**.
+3. The maxView page opens. Sign in as `maxview` with the new password.
 
-<a id="readme-detail-04"></a>
+```mermaid
+flowchart LR
+  A[maxView-password.cmd] --> B[Windows account maxview]
+  A --> C[.env on this computer]
+  B --> D[Sign in to maxView]
+```
 
-## Ограничения
+- **The account is an administrator of the whole computer.** Choose a strong password. If you no longer need it, run `net user maxview /delete` as administrator.
+- Your own Windows account, the arrays, the disks and the drivers are not changed. If another account is already called `maxview`, the tool stops.
+- The password is saved in `.env` in the project folder, as plain text. Only you, the system and administrators can open the file, and Git ignores it.
+- Forgot it again? Look at `MAXVIEW_PASSWORD` in `.env`, or run the tool once more.
+- Still cannot sign in? Check that the maxView web server and Redfish server are running in Windows Services. A new password does not start them.
 
-Это начальная панель мониторинга и отдельная симуляция, не полная замена maxView.
-Создание/удаление реальных массивов, управление кэшем, тесты накопителей и прошивка не реализованы.
-Физические диски пока не подключены: их реальные сценарии не проверены.
-Сборка unsigned, подпись vendor CLI проверяется при запуске. Ubuntu UI нет.
-Виртуальные диски не эмулируют физические порты Adaptec: отдельный проект
-`02-server\vm-lab` служит для VM/DSM/Ubuntu.
+The simulator, the panel and raidctl do not need this password.
 
-Состояние и следующие шаги: [docs/STATUS.md](docs/STATUS.md).
-Даты и изменения: [docs/HISTORY.md](docs/HISTORY.md).
+## Tech stack
 
-<a id="readme-detail-05"></a>
+| Part | Technologies |
+| --- | --- |
+| **Windows app** | ![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white) ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-512BD4?logo=dotnet&logoColor=white) ![WinForms](https://img.shields.io/badge/WinForms-0078D4) |
+| **raidctl** | ![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white) |
+| **Tools** | ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE) ![Make](https://img.shields.io/badge/Make-6D00CC?logo=gnu&logoColor=white) ![Adaptec ARCCONF](https://img.shields.io/badge/Adaptec%20ARCCONF-5A6472) |
+| **Quality** | ![cargo test](https://img.shields.io/badge/cargo%20test-000000?logo=rust&logoColor=white) |
 
-## Лицензия и авторство
+## Structure
 
-Собственный код проекта — [MIT](LICENSE), Copyright (c) 2026 **d9911**
-([профиль автора](https://github.com/d9911)). При распространении копий или
-существенных частей кода, включая бинарные поставки, нужно сохранять уведомление
-об авторских правах и текст лицензии. MIT допускает коммерческое использование
-и закрытые производные; отдельная надпись об авторе в интерфейсе не обязательна.
+```text
+commands/          what you start: windows, macos, linux
+app/
+  windows/         panel and simulator (C#), PowerShell scripts
+    vendor/        place for ARCCONF, not included
+  raidctl/         report tool (Rust): Cargo.toml, src, tests
+  assets/          icon and cover
+docs/              translations, pictures, guides
+```
 
-ARCCONF, maxView, драйверы и DLL производителя под MIT не переводятся:
-[сторонние компоненты](THIRD-PARTY-NOTICES.md). Сборка Windows копирует LICENSE
-и THIRD-PARTY-NOTICES.md рядом с EXE. Публикация на GitHub не выполнялась.
+## Limits
 
-<a id="readme-detail-06"></a>
+- Checked with one controller, an ASR81605ZQ without disks. Reports with real disks have not been tested.
+- It does not create or delete real arrays, change the cache or update firmware.
+- The simulator models capacity and failures, not speed or rebuild time.
 
-## Простой запуск по системам
+**Next:** one shared app for Windows and Linux, a map of physical disks, English windows.
 
-Windows: `Start.bat`. macOS: `sh Start.command`. Ubuntu: `sh start.sh`. Режимы, требования и исключения: [инструкция](docs/PORTABLE-START.md).
+## Author and license
 
-<a id="readme-author"></a>
-
-## Автор
-
-[d9911](https://github.com/d9911) · [d9911.org](https://d9911.org).
-
-<a id="readme-license"></a>
-
-## Лицензия
-
-Собственный код проекта: **[MIT](LICENSE)**. Полные условия — в файле лицензии.
-
-Сторонние инструменты, драйверы и образы ОС сохраняют собственные лицензии.
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2026. Code and artwork: [MIT](LICENSE). ARCCONF, maxView, drivers and firmware belong to their vendor and are not included: [third-party notices](docs/THIRD-PARTY-NOTICES.md). This project is not affiliated with Microchip or Adaptec.
