@@ -7,7 +7,7 @@
 
   Панель Windows только для чтения, симулятор на 16 дисков и программа для командной строки.
 
-  [English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+  [English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Українська](README.uk.md)
 
   [![Открыть симулятор](https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-Simulator.cmd-6fd9c4?style=for-the-badge&labelColor=171923)](#попробовать-симулятор)
   [![License MIT](https://img.shields.io/badge/License-MIT-22A669)](../LICENSE)

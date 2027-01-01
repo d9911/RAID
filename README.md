@@ -7,7 +7,7 @@
 
   A read-only Windows panel, a 16-disk simulator and an offline command-line tool.
 
-  [English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
+  [English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md) · [Português](docs/README.pt.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [中文](docs/README.zh.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [हिन्दी](docs/README.hi.md) · [Українська](docs/README.uk.md)
 
   [![Try the simulator](https://img.shields.io/badge/Try%20the%20simulator-Simulator.cmd-6fd9c4?style=for-the-badge&labelColor=171923)](#try-the-simulator)
   [![License MIT](https://img.shields.io/badge/License-MIT-22A669)](LICENSE)

@@ -7,7 +7,7 @@
 
   Un panel de Windows de solo lectura, un simulador de 16 discos y una herramienta de consola.
 
-  [English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+  [English](../README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [Українська](README.uk.md)
 
   [![Probar el simulador](https://img.shields.io/badge/Probar%20el%20simulador-Simulator.cmd-6fd9c4?style=for-the-badge&labelColor=171923)](#prueba-el-simulador)
   [![License MIT](https://img.shields.io/badge/License-MIT-22A669)](../LICENSE)
